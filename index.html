@@ -3,38 +3,219 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ben Le Fort | Economics & Data Analyst</title>
+    <title>Ben Le Fort | Economist & Data Scientist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        body { font-family: 'Arial', sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; color: #333; }
-        header { text-align: center; padding: 50px 0; }
-        h1 { margin-bottom: 10px; }
-        .btn { display: inline-block; background: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; }
-        .section { margin-bottom: 40px; }
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --bg: #f8f9fa;
+            --text: #333;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #fff;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            margin-top: 40px;
+            margin-bottom: 40px;
+            border-radius: 8px;
+        }
+        header {
+            text-align: center;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 40px;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            font-weight: 300;
+        }
+        .intro {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            text-align: center;
+            color: #555;
+        }
+        .section-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #999;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .project-card {
+            background: #fff;
+            padding: 25px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            transition: transform 0.2s;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-color: var(--accent);
+        }
+        .project-card h3 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+        .tech-tag {
+            display: inline-block;
+            background: #eef2f7;
+            color: #555;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            margin-top: 10px;
+        }
+        .contact-box {
+            text-align: center;
+            background: var(--primary);
+            color: white;
+            padding: 40px;
+            border-radius: 5px;
+            margin-top: 60px;
+        }
+        .contact-box a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border: 2px solid white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            transition: background 0.3s;
+        }
+        .contact-box a:hover {
+            background: white;
+            color: var(--primary);
+        }
+        .skills-list {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            list-style: none;
+            padding: 0;
+            margin-bottom: 40px;
+        }
+        .skills-list li {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
     </style>
 </head>
 <body>
-    <header>
-        <h1>Ben Le Fort</h1>
-        <p>Economics & Data Analyst | Specializing in Agricultural Policy</p>
-        <a href="mailto:info@benlefort.com" class="btn">Contact Me</a>
-    </header>
 
-    <div class="section">
-        <h2>About Me</h2>
-        <p>I specialize in building economic models and data dashboards that drive policy decisions. Currently analyzing agricultural policy at the Ontario Federation of Agriculture (OFA).</p>
-    </div>
+    <div class="container">
+        <header>
+            <h1>Ben Le Fort</h1>
+            <div class="subtitle">Economist | Data Scientist | Policy Analyst</div>
+        </header>
 
-    <div class="section">
-        <h2>Key Projects</h2>
-        <ul>
-            <li><strong>Farm Finance Stats Dashboard:</strong> A Python/Streamlit tool for visualizing farm income and debt trends.</li>
-            <li><strong>Municipal Policy Tracker:</strong> Automated registry of council minutes and bylaws across Ontario.</li>
-            <li><strong>Economic Impact Simulator:</strong> A custom input-output model tailored for Canadian agriculture.</li>
+        <div class="intro">
+            <p>I specialize in converting complex agricultural data into clear, actionable policy insights. With over 12 years of experience, I combine rigorous econometric modeling with modern data engineering to answer critical questions about the rural economy.</p>
+        </div>
+
+        <h2 class="section-title">Technical Expertise</h2>
+        <ul class="skills-list">
+            <li><i class="fab fa-python"></i> Python (Pandas, PyDeck)</li>
+            <li><i class="fas fa-chart-line"></i> Econometrics & Causal Inference</li>
+            <li><i class="fas fa-database"></i> SQL & Data Pipelines</li>
+            <li><i class="fas fa-server"></i> Streamlit Dashboards</li>
+            <li><i class="fas fa-map-marked-alt"></i> GeoPandas & GIS</li>
         </ul>
+
+        <h2 class="section-title">Selected Projects</h2>
+        <div class="project-grid">
+            
+            <div class="project-card">
+                <h3>Economic Impact Simulator</h3>
+                <p>Designed a custom Input-Output multiplier model tailored for the Canadian agricultural sector. This engine serves as a specialized alternative to IMPLAN, enabling precise impact assessments of government infrastructure investments and output shocks.</p>
+                <div>
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Input-Output Modeling</span>
+                    <span class="tech-tag">Statistics Canada Data</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>Municipal Policy Tracker</h3>
+                <p>Built an automated pipeline to scrape and index bylaws and council minutes from 444 Ontario municipalities. The resulting database tracks regulatory changes affecting agriculture, from stormwater fees to development charges, in near real-time.</p>
+                <div>
+                    <span class="tech-tag">Web Scraping</span>
+                    <span class="tech-tag">NLP</span>
+                    <span class="tech-tag">Streamlit Maps</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>Farm Finance Dashboard</h3>
+                <p>Developed a production-grade visual analytics tool to track farm income, debt trends, and capital investment. Utilizes fixed-effects panel data models to forecast the financial health of the sector under various policy scenarios.</p>
+                <div>
+                    <span class="tech-tag">Time-Series Forecasting</span>
+                    <span class="tech-tag">Data Viz</span>
+                    <span class="tech-tag">Financial Modeling</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>Causal Policy Evaluation</h3>
+                <p>Led difference-in-differences analyses on major tax policies, including the Accelerated Capital Cost Allowance and Restricted Farm Loss deductions. Research findings directly informed lobbying efforts and federal tax policy adjustments.</p>
+                <div>
+                    <span class="tech-tag">R (Fixest)</span>
+                    <span class="tech-tag">Panel Data</span>
+                    <span class="tech-tag">Public Policy</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="contact-box">
+            <h3>Get In Touch</h3>
+            <p style="margin-bottom: 30px;">Always open to discussing data strategy, economic modeling, and agricultural policy.</p>
+            <p><strong>Business & Inquiries:</strong></p>
+            <a href="mailto:info@benlefort.com">info@benlefort.com</a>
+            <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
+                <a href="https://github.com/BLeFort2025" style="border: none; padding: 0; font-size: 1rem;">
+                    <i class="fab fa-github"></i> BLeFort2025
+                </a>
+            </p>
+        </div>
+
+        <footer style="text-align: center; margin-top: 50px; color: #999; font-size: 0.8rem;">
+            &copy; 2026 Ben Le Fort. All rights reserved.
+        </footer>
     </div>
 
-    <footer style="text-align: center; margin-top: 50px; font-size: 0.8em; color: #777;">
-        &copy; 2026 Ben Le Fort
-    </footer>
 </body>
 </html>
