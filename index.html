@@ -7,130 +7,165 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --primary: #2c3e50;
-            --accent: #3498db;
-            --bg: #f8f9fa;
-            --text: #333;
+            --primary: #1a365d;
+            --secondary: #2b6cb0;
+            --accent: #e2e8f0;
+            --bg: #f8fafc;
+            --text: #334155;
+            --text-light: #64748b;
         }
         body {
             font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
+            line-height: 1.7;
             color: var(--text);
             margin: 0;
             padding: 0;
             background-color: var(--bg);
         }
         .container {
-            max-width: 900px;
+            max-width: 1000px;
             margin: 0 auto;
             padding: 40px 20px;
             background: #fff;
-            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
             margin-top: 40px;
             margin-bottom: 40px;
-            border-radius: 8px;
+            border-radius: 12px;
         }
         header {
             text-align: center;
             padding-bottom: 40px;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid var(--accent);
             margin-bottom: 40px;
         }
         h1 {
-            font-size: 2.5rem;
+            font-size: 2.8rem;
             margin-bottom: 10px;
             color: var(--primary);
+            letter-spacing: -0.5px;
         }
         .subtitle {
-            font-size: 1.2rem;
-            color: #666;
-            font-weight: 300;
+            font-size: 1.25rem;
+            color: var(--secondary);
+            font-weight: 500;
         }
         .intro {
             font-size: 1.1rem;
-            max-width: 700px;
-            margin: 0 auto 40px auto;
+            max-width: 800px;
+            margin: 0 auto 50px auto;
             text-align: center;
-            color: #555;
+            color: var(--text-light);
         }
         .section-title {
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: #999;
-            margin-bottom: 20px;
-            border-bottom: 2px solid var(--accent);
-            display: inline-block;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
-        .project-grid {
+        .section-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--accent);
+        }
+        .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-bottom: 50px;
+            gap: 25px;
+            margin-bottom: 60px;
         }
-        .project-card {
+        .card {
             background: #fff;
-            padding: 25px;
-            border: 1px solid #eee;
-            border-radius: 5px;
-            transition: transform 0.2s;
+            padding: 30px;
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
         }
-        .project-card:hover {
+        .card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-            border-color: var(--accent);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+            border-color: var(--secondary);
         }
-        .project-card h3 {
+        .card h3 {
             margin-top: 0;
             color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        .card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            flex-grow: 1;
+        }
+        .tech-tags {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
         }
         .tech-tag {
-            display: inline-block;
-            background: #eef2f7;
-            color: #555;
-            padding: 2px 8px;
-            border-radius: 4px;
+            background: var(--bg);
+            color: var(--secondary);
+            padding: 4px 10px;
+            border-radius: 20px;
             font-size: 0.8rem;
-            margin-right: 5px;
-            margin-top: 10px;
+            font-weight: 500;
+            border: 1px solid var(--accent);
         }
         .contact-box {
             text-align: center;
             background: var(--primary);
             color: white;
-            padding: 40px;
-            border-radius: 5px;
+            padding: 50px 30px;
+            border-radius: 8px;
             margin-top: 60px;
         }
-        .contact-box a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1.2rem;
-            border: 2px solid white;
-            padding: 10px 25px;
-            border-radius: 50px;
-            transition: background 0.3s;
+        .contact-box h3 {
+            font-size: 1.8rem;
+            margin-top: 0;
+            margin-bottom: 15px;
         }
-        .contact-box a:hover {
-            background: white;
+        .contact-box p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        .btn {
+            display: inline-block;
+            background: #fff;
             color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 12px 30px;
+            border-radius: 30px;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
-        .skills-list {
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .skills-container {
             display: flex;
             justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
             flex-wrap: wrap;
-            gap: 15px;
-            list-style: none;
-            padding: 0;
-            margin-bottom: 40px;
         }
-        .skills-list li {
-            background: #fff;
-            border: 1px solid #ddd;
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-size: 0.9rem;
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+            font-weight: 500;
+        }
+        .skill-item i {
+            color: var(--secondary);
+            font-size: 1.2rem;
         }
     </style>
 </head>
@@ -143,76 +178,99 @@
         </header>
 
         <div class="intro">
-            <p>I specialize in converting complex agricultural data into clear, actionable policy insights. With over 12 years of experience, I combine rigorous econometric modeling with modern data engineering to answer critical questions about the rural economy.</p>
+            <p>I specialize in converting complex economic data into clear, actionable policy strategy. By bridging the gap between rigorous econometric modeling and modern data engineering, I build the tools and publish the research required to answer critical questions about regional economies, tax policy, and agricultural infrastructure.</p>
         </div>
 
-        <h2 class="section-title">Technical Expertise</h2>
-        <ul class="skills-list">
-            <li><i class="fab fa-python"></i> Python (Pandas, PyDeck)</li>
-            <li><i class="fas fa-chart-line"></i> Econometrics & Causal Inference</li>
-            <li><i class="fas fa-database"></i> SQL & Data Pipelines</li>
-            <li><i class="fas fa-server"></i> Streamlit Dashboards</li>
-            <li><i class="fas fa-map-marked-alt"></i> GeoPandas & GIS</li>
-        </ul>
+        <div class="skills-container">
+            <div class="skill-item"><i class="fab fa-python"></i> Python & Data Pipelines</div>
+            <div class="skill-item"><i class="fas fa-chart-line"></i> Econometrics & Causal Inference</div>
+            <div class="skill-item"><i class="fas fa-project-diagram"></i> Input-Output Modeling</div>
+            <div class="skill-item"><i class="fas fa-server"></i> Streamlit Analytics</div>
+        </div>
 
-        <h2 class="section-title">Selected Projects</h2>
-        <div class="project-grid">
+        <h2 class="section-title"><i class="fas fa-laptop-code"></i> Data & Analytics Products</h2>
+        <div class="grid">
             
-            <div class="project-card">
+            <div class="card">
                 <h3>Economic Impact Simulator</h3>
-                <p>Designed a custom Input-Output multiplier model tailored for the Canadian agricultural sector. This engine serves as a specialized alternative to IMPLAN, enabling precise impact assessments of government infrastructure investments and output shocks.</p>
-                <div>
+                <p>Designed a custom Input-Output multiplier engine tailored for the Canadian agricultural sector. Utilizing a rigorous "Verify-Calibrate-Isolate" approach with Statistics Canada Type I and Type II multipliers, this model serves as a highly specialized, programmatic alternative to IMPLAN for assessing output shocks and investment scenarios.</p>
+                <div class="tech-tags">
                     <span class="tech-tag">Python</span>
-                    <span class="tech-tag">Input-Output Modeling</span>
-                    <span class="tech-tag">Statistics Canada Data</span>
+                    <span class="tech-tag">IO Multipliers</span>
+                    <span class="tech-tag">Macroeconomic Modeling</span>
                 </div>
             </div>
 
-            <div class="project-card">
+            <div class="card">
                 <h3>Municipal Policy Tracker</h3>
-                <p>Built an automated pipeline to scrape and index bylaws and council minutes from 444 Ontario municipalities. The resulting database tracks regulatory changes affecting agriculture, from stormwater fees to development charges, in near real-time.</p>
-                <div>
+                <p>Engineered an automated data pipeline to scrape, index, and analyze bylaws from 444 Ontario municipalities. Utilizing custom Python scanners targeting portals like CivicWeb and eSCRIBE, the data is compiled into Parquet files to power interactive Streamlit mapping applications tracking specific regulatory exemptions.</p>
+                <div class="tech-tags">
                     <span class="tech-tag">Web Scraping</span>
-                    <span class="tech-tag">NLP</span>
-                    <span class="tech-tag">Streamlit Maps</span>
+                    <span class="tech-tag">Parquet Data Lakes</span>
+                    <span class="tech-tag">Streamlit & GeoPandas</span>
                 </div>
             </div>
 
-            <div class="project-card">
-                <h3>Farm Finance Dashboard</h3>
-                <p>Developed a production-grade visual analytics tool to track farm income, debt trends, and capital investment. Utilizes fixed-effects panel data models to forecast the financial health of the sector under various policy scenarios.</p>
-                <div>
+            <div class="card">
+                <h3>Farm Finance Forecaster</h3>
+                <p>Developed a production-grade Streamlit application for serious policy analysis. The tool integrates a Hybrid Hierarchical Forecasting Model to project Net Cash Income and Realized Net Income, scaling from commodity-level metrics to an Aggregate Industry Simulator capable of measuring macroeconomic supply shocks.</p>
+                <div class="tech-tags">
                     <span class="tech-tag">Time-Series Forecasting</span>
-                    <span class="tech-tag">Data Viz</span>
+                    <span class="tech-tag">Streamlit</span>
                     <span class="tech-tag">Financial Modeling</span>
                 </div>
             </div>
 
-            <div class="project-card">
-                <h3>Causal Policy Evaluation</h3>
-                <p>Led difference-in-differences analyses on major tax policies, including the Accelerated Capital Cost Allowance and Restricted Farm Loss deductions. Research findings directly informed lobbying efforts and federal tax policy adjustments.</p>
-                <div>
-                    <span class="tech-tag">R (Fixest)</span>
-                    <span class="tech-tag">Panel Data</span>
-                    <span class="tech-tag">Public Policy</span>
+        </div>
+
+        <h2 class="section-title"><i class="fas fa-file-alt"></i> Economic Research & Policy Analysis</h2>
+        <div class="grid">
+            
+            <div class="card">
+                <h3>Evaluating the Accelerated Capital Cost Allowance</h3>
+                <p>Conducted a causal evaluation of Canada's 2018 Accelerated Investment Incentive using provincial panel data (2011–2023). Employing fixed-effects models to isolate policy impacts from GDP and farm revenue fluctuations, the research identified an 8.2% annual increase in machinery investment. The findings informed industry lobbying strategies to maintain tax parity with U.S. MACRS and Section 179 depreciation rules.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">Panel Data Analysis</span>
+                    <span class="tech-tag">Fixed-Effects Models</span>
+                    <span class="tech-tag">Tax Policy</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>The Economic Footprint of Horticulture & TFWs</h3>
+                <p>Authored a comprehensive economic assessment of Ontario's $2.76B fruit and vegetable sector. By integrating Statistics Canada Input-Output multipliers with Labour Force Survey data, the research quantified the specific economic contributions of Temporary Foreign Workers, demonstrating they support over $1.15B in provincial GDP and 12,000 FTE jobs across the supply chain.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">Economic Impact Attribution</span>
+                    <span class="tech-tag">Labour Economics</span>
+                    <span class="tech-tag">Regional Cluster Analysis</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Impact of Municipal Bylaws on Livestock Predation</h3>
+                <p>Deployed Quasi-Poisson regression models to analyze the relationship between local animal control bylaws and wildlife compensation claims. The statistical modeling revealed that a 10% increase in municipal recognition of Guardian Dogs is associated with a 21% decrease in predation claims. The sliding-scale policy simulations are actively used for targeted municipal outreach.</p>
+                <div class="tech-tags">
+                    <span class="tech-tag">Quasi-Poisson Regressions</span>
+                    <span class="tech-tag">Policy Simulation</span>
+                    <span class="tech-tag">R / Econometrics</span>
                 </div>
             </div>
 
         </div>
 
         <div class="contact-box">
-            <h3>Get In Touch</h3>
-            <p style="margin-bottom: 30px;">Always open to discussing data strategy, economic modeling, and agricultural policy.</p>
-            <p><strong>Business & Inquiries:</strong></p>
-            <a href="mailto:info@benlefort.com">info@benlefort.com</a>
-            <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.8;">
-                <a href="https://github.com/BLeFort2025" style="border: none; padding: 0; font-size: 1rem;">
-                    <i class="fab fa-github"></i> BLeFort2025
+            <h3>Business & Research Inquiries</h3>
+            <p>Available for consulting engagements regarding economic modeling, specialized data engineering, and agricultural policy analysis.</p>
+            <a href="mailto:info@benlefort.com" class="btn"><i class="fas fa-envelope"></i> info@benlefort.com</a>
+            
+            <div style="margin-top: 30px;">
+                <a href="https://github.com/BLeFort2025" style="color: #accent; text-decoration: none; font-size: 1.1rem; opacity: 0.8; transition: opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">
+                    <i class="fab fa-github"></i> GitHub: BLeFort2025
                 </a>
-            </p>
+            </div>
         </div>
 
-        <footer style="text-align: center; margin-top: 50px; color: #999; font-size: 0.8rem;">
+        <footer style="text-align: center; margin-top: 40px; color: var(--text-light); font-size: 0.9rem;">
             &copy; 2026 Ben Le Fort. All rights reserved.
         </footer>
     </div>
